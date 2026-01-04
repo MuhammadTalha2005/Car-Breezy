@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Carbreezy</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('/contact.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+
+        header {
+            background: linear-gradient(to right, #000, #f00, #000);
+            color: #fff;
+            padding: 0.8rem;
+            position: relative;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center; /* Center align the navbar links */
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            position: absolute;
+            left: 0.5rem; /* Position logo to the left */
+        }
+
+        .logo img {
+            height: 85px; /* Set the logo size */
+            width: auto;
+        }
+
+        .nav-links {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin: 0 0.5rem; /* Reduced margin for small screens */
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem; /* Reduced font size */
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #000; /* Black color on hover */
+        }
+
+        .contact-form-section {
+            padding: 1rem;
+            max-width: 400px; /* Further reduced width */
+            margin: auto;
+            background: #000;
+            color: #fff;
+            border-radius: 8px;
+            opacity: 0.9; /* Slightly transparent background */
+            animation: fadeIn 1s ease-out; /* Animation for fading in */
+            height: 500px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            animation: slideIn 0.5s ease-out; /* Animation for sliding in */
+        }
+
+        .contact-form label {
+            margin: 0.3rem 0 0.1rem;
+            font-size: 0.8rem; /* Smaller font size */
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 0.4rem;
+            margin-bottom: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.8rem; /* Smaller font size */
+            transition: border-color 0.3s ease; /* Animation for border color change */
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #f00; /* Change border color on focus */
+        }
+
+        .contact-form button {
+            background-color: #f00; /* Red button background */
+            color: #fff;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem; /* Smaller font size */
+            transition: background-color 0.3s ease; /* Animation for button background color */
+        }
+
+        .contact-form button:hover {
+            background-color: #c00; /* Darker red on hover */
+        }
+
+        footer {
+            background: linear-gradient(to right, #000, #f00, #000);
+            color: #fff;
+            text-align: center;
+            padding: 0.8rem;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Keyframes for Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 320px) {
+            .contact-form-section {
+                padding: 0.5rem;
+                max-width: 250px; /* Further reduced width for very small screens */
+            }
+
+            .contact-form input,
+            .contact-form textarea {
+                padding: 0.3rem;
+                font-size: 0.7rem; /* Further reduced font size */
+            }
+
+            .contact-form button {
+                padding: 0.4rem;
+                font-size: 0.7rem; /* Further reduced font size */
+            }
+
+            .logo img {
+                height: 50px; /* Smaller logo for very small screens */
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: center; /* Center align the nav links */
+            }
+
+            .nav-links li {
+                margin: 0.3rem 0; /* Reduced margin for small screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="carbreezy.png" alt="Carbreezy Logo"> <!-- Replace with your logo image URL -->
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contact-form-section">
+            <h1>Contact Us</h1>
+            <form class="contact-form" id="contactForm">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" pattern="[A-Za-z\s]+" title="Name should only contain letters and spaces" required>
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+                
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Carbreezy. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the default form submission
+            
+            // Form validation logic if needed
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            // Regex validation for name and email
+            const nameRegex = /^[A-Za-z\s]+$/;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!nameRegex.test(name)) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Please enter a valid name (letters and spaces only).'
+                });
+            } else if (!emailRegex.test(email)) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Please enter a valid email address.'
+                });
+            } else {
+                // Show the thank you message after successful validation
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thank You!',
+                    text: 'Thanks for contacting us!',
+                    confirmButtonText: 'OK'
+                }).then(() => {
+                    // Reset the form after showing the alert
+                    document.getElementById('contactForm').reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

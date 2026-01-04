@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbreezy</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&display=swap');
+        /* Basic Reset */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scrollbar */
+        }
+/* navbar start */
+        header {
+            background: linear-gradient(to right, #000000, rgb(247, 4, 4), #000000); /* Gradient from black to red */
+            padding: 5px 10px; /* Reduced padding */
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .logo {
+            margin: 0;
+        }
+
+        .logo img {
+            height: 70px; /* Reduced size */
+            width: auto;
+        }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            flex-wrap: wrap;
+        }
+
+        .nav-links li {
+            margin: 0 8px; /* Reduced margin */
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px; /* Reduced font size */
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff9800;
+        }
+
+        .auth-btn {
+            background-color: #eb0000;
+            color: #ffffff;
+            border: none;
+            padding: 5px 10px; /* Reduced padding */
+            font-size: 12px; /* Reduced font size */
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        .auth-btn.logout {
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        .auth-btn.logout:hover {
+            background-color: #ffffff;
+            color: #000000;
+        }
+/* navbar ka modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #e50000;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #000000;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .modal-content h2 {
+            margin-top: 0;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        input[type="submit"] {
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #412525;
+        }
+
+        .error-message {
+            color: rgb(247, 247, 247);
+            margin-bottom: 15px;
+        }
+        /* navbar ka modal khatam */
+
+        .welcome-user {
+            color: #fff;
+            font-size: 12px; /* Reduced font size */
+            margin-left: auto;
+            margin-right: 10px; /* Reduced margin */
+        }
+
+        .toggle-button {
+            background: #eb0000;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: none; /* Hidden by default */
+        }
+
+        /* navbar finish */
+
+        .text-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 1;
+            width: 100%; /* Full width to center text */
+        }
+
+        .text-overlay h1 {
+            font-size: 50px; /* Adjusted size */
+            margin: 0;
+            font-weight: bold;
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+        }
+
+        .text-overlay h1 span {
+            display: block;
+            position: relative;
+            color: #fff;
+            text-shadow: 0 2px 5px #fb0606; /* Reduced stroke for "Unleash" */
+            font-family: "Bona Nova SC", serif;
+        }
+
+        .text-overlay h1 .text2 {
+            color: red; /* Red color for "Beast" text */
+            text-shadow: 1px 2px 5px #ffffff; /* Reduced stroke for "Beast" */
+            font-family: "Bona Nova SC", serif;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .text-overlay .fade-in-animation {
+            animation: fadeIn 3s ease-in-out forwards;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 480px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                position: relative;
+                padding: 5px;
+            }
+
+            .nav-links {
+                width: 100%;
+                text-align: center;
+                display: none; /* Hide links by default on small screens */
+            }
+
+            .nav-links.show {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .nav-links li {
+                margin: 5px 0;
+            }
+
+            .auth-btn {
+                margin-top: 10px;
+            }
+
+            .toggle-button {
+                display: block;
+                margin-top: 10px;
+            }
+
+            .logo img {
+                height: 40px; /* Reduced size */
+                position: absolute;
+                top: 5px;
+                left: 10px;
+            }
+
+            .welcome-user {
+                text-align: center;
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .text-overlay h1 {
+                font-size: 24px; /* Further reduced size */
+            }
+        }
+
+        @media (max-width: 320px) {
+            .navbar {
+                padding: 5px;
+            }
+
+            .logo img {
+                height: 35px; /* Further reduced size */
+            }
+
+            .nav-links a {
+                font-size: 10px; /* Further reduced font size */
+            }
+
+            .auth-btn {
+                padding: 3px 8px;
+                font-size: 10px;
+            }
+
+            .text-overlay h1 {
+                font-size: 20px; /* Further reduced size */
+            }
+        }
+
+        .video-background {
+            position: relative;
+            width: 100%;
+            height: 100vh; /* Full viewport height */
+            overflow: hidden;
+        }
+
+        .video-background video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8); /* Scale down the video */
+            min-width: 70%; /* Adjusted width */
+            min-height: 70%; /* Adjusted height */
+            width: auto;
+            height: auto;
+            z-index: -1; /* Ensure video is behind text */
+        }
+    </style>
+</head>
+<body onload="displayUserName()">
+    <header>
+        <nav class="navbar">
+            <button class="toggle-button" id="toggleButton">&#9776;</button>
+            <div class="logo">
+                <img src="carbreezy.png" alt="Carbreezy Logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="welcome-user" id="welcomeUser">Welcome, Guest!</div>
+            <button class="auth-btn" id="authBtn">Register</button>
+        </nav>
+    </header>
+
+    <!-- Video Background -->
+    <div class="video-background">
+        <video autoplay muted loop>
+            <source src="background.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="text-overlay">
+            <h1 class="fade-in-animation">
+                <span>Unleash</span> <span class="text2">The Beast</span>
+            </h1>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Register</h2>
+            <form id="registerForm">
+                <label for="firstName">First Name:</label>
+                <input type="text" id="firstName" name="firstName" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+                <label for="confirmPassword">Confirm Password:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                <input type="submit" value="Register">
+            </form>
+            <p class="error-message" id="errorMessage"></p>
+        </div>
+    </div>
+
+    <script>
+        // Function to display username and update button text
+        function displayUserName() {
+            const userName = localStorage.getItem('userName');
+            if (userName) {
+                document.getElementById('welcomeUser').textContent = `Welcome, ${userName}!`;
+                document.getElementById('authBtn').textContent = 'Logout';
+                document.getElementById('authBtn').classList.add('logout');
+            }
+        }
+
+        // Function to open or close modal
+        document.getElementById('authBtn').onclick = function() {
+            if (this.textContent === 'Register') {
+                document.getElementById('registerModal').style.display = 'block';
+            } else if (this.textContent === 'Logout') {
+                localStorage.removeItem('userName');
+                document.getElementById('welcomeUser').textContent = 'Welcome, Guest!';
+                document.getElementById('authBtn').textContent = 'Register';
+                document.getElementById('authBtn').classList.remove('logout');
+            }
+        };
+
+        // Function to close modal
+        function closeModal() {
+            document.getElementById('registerModal').style.display = 'none';
+        }
+
+        // Function to handle form submission
+        document.getElementById('registerForm').onsubmit = function(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password === confirmPassword) {
+                localStorage.setItem('userName', firstName);
+                closeModal();
+                displayUserName();
+            } else {
+                document.getElementById('errorMessage').textContent = 'Passwords do not match.';
+            }
+        };
+
+        // Toggle navigation links on small screens
+        document.getElementById('toggleButton').onclick = function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('show');
+        };
+    </script>
+</body>
+</html>
